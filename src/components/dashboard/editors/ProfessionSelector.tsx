@@ -101,35 +101,35 @@ const ProfessionSelector = ({ currentProfession, onChange }: ProfessionSelectorP
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
         {professions.map((profession) => {
           const isSelected = currentProfession === profession.id;
           return (
             <button
               key={profession.id}
               onClick={() => onChange(profession.id)}
-              className={`w-full p-4 rounded-xl border-2 text-left transition-all duration-300 ${
+              className={`w-full p-3 sm:p-4 rounded-xl border-2 text-left transition-all duration-300 ${
                 isSelected
                   ? "border-primary bg-primary/5 shadow-glow"
                   : "border-border hover:border-primary/30 bg-card/50"
               }`}
             >
-              <div className="flex items-start gap-4">
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${profession.gradient} flex items-center justify-center flex-shrink-0`}>
-                  <profession.icon className={`w-6 h-6 ${isSelected ? 'text-primary' : 'text-foreground'}`} />
+              <div className="flex items-start gap-3 sm:gap-4">
+                <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${profession.gradient} flex items-center justify-center flex-shrink-0`}>
+                  <profession.icon className={`w-5 h-5 sm:w-6 sm:h-6 ${isSelected ? 'text-primary' : 'text-foreground'}`} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-semibold">{profession.name}</h3>
+                    <h3 className="font-semibold text-sm sm:text-base">{profession.name}</h3>
                     {isSelected && (
                       <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center">
                         <Check className="w-3 h-3 text-primary-foreground" />
                       </div>
                     )}
                   </div>
-                  <p className="text-sm text-muted-foreground mb-2">{profession.description}</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-2 line-clamp-2">{profession.description}</p>
                   <div className="flex flex-wrap gap-1">
-                    {profession.features.map((feature) => (
+                    {profession.features.slice(0, 2).map((feature) => (
                       <span
                         key={feature}
                         className="text-xs px-2 py-0.5 bg-secondary rounded-md text-muted-foreground"

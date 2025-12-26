@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { 
   Sparkles, 
   User, 
@@ -47,8 +46,8 @@ const DashboardSidebar = ({
 }: DashboardSidebarProps) => {
   return (
     <aside
-      className={`relative bg-card border-r border-border transition-all duration-300 flex flex-col ${
-        isOpen ? "w-64" : "w-16"
+      className={`relative bg-card border-r border-border transition-all duration-300 flex flex-col h-full lg:h-screen ${
+        isOpen ? "w-full lg:w-64" : "w-16"
       }`}
     >
       {/* Logo */}
@@ -100,10 +99,10 @@ const DashboardSidebar = ({
         ))}
       </div>
 
-      {/* Toggle Button */}
+      {/* Toggle Button - Only show on desktop */}
       <button
         onClick={onToggle}
-        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-card border border-border shadow-sm flex items-center justify-center hover:bg-secondary transition-colors"
+        className="hidden lg:flex absolute -right-3 top-20 w-6 h-6 rounded-full bg-card border border-border shadow-sm items-center justify-center hover:bg-secondary transition-colors"
         aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
       >
         {isOpen ? (
