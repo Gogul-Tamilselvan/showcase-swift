@@ -1,5 +1,4 @@
 import { PortfolioData } from "@/types/portfolio";
-import ProfessionSelector from "./editors/ProfessionSelector";
 import HeroEditor from "./editors/HeroEditor";
 import AboutEditor from "./editors/AboutEditor";
 import SkillsEditor from "./editors/SkillsEditor";
@@ -19,11 +18,11 @@ interface EditorPanelProps {
 const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProps) => {
   const renderEditor = () => {
     switch (activeSection) {
-      case "profession":
+      case "templates":
         return (
-          <ProfessionSelector
-            currentProfession={portfolioData.profession}
-            onChange={(profession) => onUpdate("profession", profession)}
+          <TemplatesPanel
+            currentTemplate={portfolioData.template}
+            onChange={(template) => onUpdate("template", template)}
           />
         );
       case "hero":
@@ -66,14 +65,6 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
           <SocialEditor
             data={portfolioData.social}
             onChange={(data) => onUpdate("social", data)}
-          />
-        );
-      case "templates":
-        return (
-          <TemplatesPanel
-            currentTemplate={portfolioData.template}
-            currentProfession={portfolioData.profession}
-            onChange={(template) => onUpdate("template", template)}
           />
         );
       case "contact":

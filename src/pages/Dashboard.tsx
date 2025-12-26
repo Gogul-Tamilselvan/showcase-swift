@@ -75,15 +75,14 @@ const initialPortfolioData: PortfolioData = {
     twitter: "https://twitter.com",
     website: "",
   },
-  template: "developer",
-  profession: "developer",
+  template: "developer" as const,
   published: false,
   subdomain: "johndeveloper",
 };
 
 const Dashboard = () => {
   const [portfolioData, setPortfolioData] = useState<PortfolioData>(initialPortfolioData);
-  const [activeSection, setActiveSection] = useState("profession");
+  const [activeSection, setActiveSection] = useState("templates");
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileView, setMobileView] = useState<"editor" | "preview">("editor");
