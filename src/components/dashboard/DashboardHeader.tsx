@@ -148,25 +148,16 @@ const DashboardHeader = ({
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 pt-4">
-            <div className="flex items-center gap-2">
-              <Input
-                value={portfolioUrl}
-                readOnly
-                className="flex-1 bg-muted"
-              />
-              <Button
-                variant="secondary"
-                size="icon"
-                onClick={copyToClipboard}
-                className="shrink-0"
-              >
-                {copied ? (
-                  <Check className="w-4 h-4 text-primary" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-              </Button>
+            {/* Current Link Display */}
+            <div className="flex items-center rounded-lg overflow-hidden border border-border">
+              <div className="flex-1 px-4 py-3 bg-background text-foreground font-medium">
+                {portfolioData.subdomain}
+              </div>
+              <div className="px-4 py-3 bg-muted text-muted-foreground text-sm border-l border-border">
+                .epiquio.io
+              </div>
             </div>
+            
             <div className="flex gap-2">
               <Button
                 variant="outline"
@@ -181,8 +172,17 @@ const DashboardHeader = ({
                 className="flex-1"
                 onClick={copyToClipboard}
               >
-                <Copy className="w-4 h-4 mr-2" />
-                Copy Link
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 mr-2" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 mr-2" />
+                    Copy Link
+                  </>
+                )}
               </Button>
             </div>
           </div>
