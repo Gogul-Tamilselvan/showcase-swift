@@ -6,6 +6,7 @@ import ProjectsEditor from "./editors/ProjectsEditor";
 import ExperienceEditor from "./editors/ExperienceEditor";
 import SocialEditor from "./editors/SocialEditor";
 import TemplatesPanel from "./editors/TemplatesPanel";
+import CustomizePanel from "./editors/CustomizePanel";
 import ContactEditor from "./editors/ContactEditor";
 import SettingsPanel from "./editors/SettingsPanel";
 
@@ -23,6 +24,13 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
           <TemplatesPanel
             currentTemplate={portfolioData.template}
             onChange={(template) => onUpdate("template", template)}
+          />
+        );
+      case "customize":
+        return (
+          <CustomizePanel
+            data={portfolioData.customize}
+            onChange={(data) => onUpdate("customize", data)}
           />
         );
       case "hero":
