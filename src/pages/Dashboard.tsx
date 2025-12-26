@@ -75,6 +75,11 @@ const initialPortfolioData: PortfolioData = {
     twitter: "https://twitter.com",
     website: "",
   },
+  customize: {
+    accentColor: "emerald",
+    fontStyle: "modern",
+    profileImage: "",
+  },
   template: "developer" as const,
   published: false,
   subdomain: "johndeveloper",

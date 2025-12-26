@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Project } from "@/types/portfolio";
-import { Plus, Trash2, X } from "lucide-react";
+import { Plus, Trash2, X, Image } from "lucide-react";
 
 interface ProjectsEditorProps {
   data: Project[];
@@ -21,6 +21,7 @@ const ProjectsEditor = ({ data, onChange }: ProjectsEditorProps) => {
       description: "",
       tags: [],
       link: "",
+      image: "",
     };
     onChange([...data, newProject]);
   };
@@ -101,6 +102,30 @@ const ProjectsEditor = ({ data, onChange }: ProjectsEditorProps) => {
                     placeholder="Brief project description..."
                     rows={2}
                   />
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="flex items-center gap-2">
+                    <Image className="w-4 h-4" />
+                    Image URL
+                  </Label>
+                  <Input
+                    value={project.image || ""}
+                    onChange={(e) =>
+                      updateProject(project.id, { image: e.target.value })
+                    }
+                    placeholder="https://example.com/project-image.jpg"
+                  />
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-24 object-cover rounded-lg border border-border mt-2"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                  )}
                 </div>
 
                 <div className="space-y-2">

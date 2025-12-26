@@ -5,88 +5,61 @@ interface DeveloperPreviewProps {
   data: PortfolioData;
 }
 
-const getTemplateStyles = (template: string) => {
-  switch (template) {
-    case "modern":
-      return {
-        accent: "emerald",
-        accentClass: "text-emerald-400",
-        accentBg: "bg-emerald-500/10",
-        accentBorder: "border-emerald-500/30",
-        gradientFrom: "from-emerald-500/20",
-        gradientTo: "to-emerald-500/5",
-      };
-    case "minimal":
-      return {
-        accent: "slate",
-        accentClass: "text-slate-400",
-        accentBg: "bg-slate-500/10",
-        accentBorder: "border-slate-500/30",
-        gradientFrom: "from-slate-500/20",
-        gradientTo: "to-slate-500/5",
-      };
-    case "tech":
-      return {
-        accent: "cyan",
-        accentClass: "text-cyan-400",
-        accentBg: "bg-cyan-500/10",
-        accentBorder: "border-cyan-500/30",
-        gradientFrom: "from-cyan-500/20",
-        gradientTo: "to-cyan-500/5",
-      };
-    case "creative":
-      return {
-        accent: "orange",
-        accentClass: "text-orange-400",
-        accentBg: "bg-orange-500/10",
-        accentBorder: "border-orange-500/30",
-        gradientFrom: "from-orange-500/20",
-        gradientTo: "to-orange-500/5",
-      };
-    case "corporate":
-      return {
-        accent: "blue",
-        accentClass: "text-blue-400",
-        accentBg: "bg-blue-500/10",
-        accentBorder: "border-blue-500/30",
-        gradientFrom: "from-blue-500/20",
-        gradientTo: "to-blue-500/5",
-      };
-    default:
-      return {
-        accent: "emerald",
-        accentClass: "text-emerald-400",
-        accentBg: "bg-emerald-500/10",
-        accentBorder: "border-emerald-500/30",
-        gradientFrom: "from-emerald-500/20",
-        gradientTo: "to-emerald-500/5",
-      };
-  }
+const getAccentStyles = (color: string) => {
+  const colors: Record<string, { text: string; bg: string; border: string; gradient: string }> = {
+    emerald: { text: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/30", gradient: "from-emerald-500/20 to-emerald-500/5" },
+    blue: { text: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/30", gradient: "from-blue-500/20 to-blue-500/5" },
+    violet: { text: "text-violet-400", bg: "bg-violet-500/10", border: "border-violet-500/30", gradient: "from-violet-500/20 to-violet-500/5" },
+    pink: { text: "text-pink-400", bg: "bg-pink-500/10", border: "border-pink-500/30", gradient: "from-pink-500/20 to-pink-500/5" },
+    orange: { text: "text-orange-400", bg: "bg-orange-500/10", border: "border-orange-500/30", gradient: "from-orange-500/20 to-orange-500/5" },
+    cyan: { text: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/30", gradient: "from-cyan-500/20 to-cyan-500/5" },
+    rose: { text: "text-rose-400", bg: "bg-rose-500/10", border: "border-rose-500/30", gradient: "from-rose-500/20 to-rose-500/5" },
+    amber: { text: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/30", gradient: "from-amber-500/20 to-amber-500/5" },
+  };
+  return colors[color] || colors.emerald;
+};
+
+const getFontClass = (fontStyle: string) => {
+  const fonts: Record<string, string> = {
+    modern: "font-sans",
+    elegant: "font-serif",
+    mono: "font-mono",
+  };
+  return fonts[fontStyle] || fonts.modern;
 };
 
 const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
-  const { hero, about, skills, projects, experience, social, template } = data;
-  const styles = getTemplateStyles(template);
+  const { hero, about, skills, projects, experience, social, customize } = data;
+  const accent = getAccentStyles(customize.accentColor);
+  const fontClass = getFontClass(customize.fontStyle);
 
   const whatsappLink = about.whatsapp
     ? `https://wa.me/${about.whatsapp.replace(/[^0-9]/g, "")}`
     : "";
 
   return (
-    <div className="bg-background text-foreground">
-      {/* Hero Section - Terminal Style */}
+    <div className={`bg-background text-foreground ${fontClass}`}>
+      {/* Hero Section */}
       <section className="p-6 sm:p-8 md:p-12 border-b border-border">
         <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-          <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br ${styles.gradientFrom} ${styles.gradientTo} ${styles.accentBorder} border flex items-center justify-center`}>
-            <span className={`text-2xl sm:text-3xl font-display font-bold ${styles.accentClass}`}>{hero.avatarInitials}</span>
-          </div>
+          {customize.profileImage ? (
+            <img
+              src={customize.profileImage}
+              alt={hero.name}
+              className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border ${accent.border}`}
+            />
+          ) : (
+            <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br ${accent.gradient} border ${accent.border} flex items-center justify-center`}>
+              <span className={`text-2xl sm:text-3xl font-display font-bold ${accent.text}`}>{hero.avatarInitials}</span>
+            </div>
+          )}
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
-              <Terminal className={`w-4 h-4 ${styles.accentClass}`} />
-              <span className={`text-xs font-mono ${styles.accentClass}`}>~/portfolio</span>
+              <Terminal className={`w-4 h-4 ${accent.text}`} />
+              <span className={`text-xs ${accent.text}`}>~/portfolio</span>
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-1">{hero.name}</h1>
-            <p className={`text-lg sm:text-xl ${styles.accentClass} font-medium mb-2`}>{hero.title}</p>
+            <p className={`text-lg sm:text-xl ${accent.text} font-medium mb-2`}>{hero.title}</p>
             <p className="text-muted-foreground text-sm sm:text-base">{hero.subtitle}</p>
 
             <div className="flex flex-wrap items-center gap-4 mt-4">
@@ -97,8 +70,8 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
                 </span>
               )}
               {about.available && (
-                <span className={`flex items-center gap-1 text-sm ${styles.accentClass}`}>
-                  <span className={`w-2 h-2 rounded-full bg-current animate-pulse`} />
+                <span className={`flex items-center gap-1 text-sm ${accent.text}`}>
+                  <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
                   Open to work
                 </span>
               )}
@@ -108,17 +81,17 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
           {/* Social Links */}
           <div className="flex gap-2">
             {social.github && (
-              <a href={social.github} className={`w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:${styles.accentBorder} hover:${styles.accentClass} transition-colors`}>
+              <a href={social.github} className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 transition-colors">
                 <Github className="w-5 h-5" />
               </a>
             )}
             {social.linkedin && (
-              <a href={social.linkedin} className={`w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:${styles.accentBorder} hover:${styles.accentClass} transition-colors`}>
+              <a href={social.linkedin} className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 transition-colors">
                 <Linkedin className="w-5 h-5" />
               </a>
             )}
             {social.twitter && (
-              <a href={social.twitter} className={`w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:${styles.accentBorder} hover:${styles.accentClass} transition-colors`}>
+              <a href={social.twitter} className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 transition-colors">
                 <Twitter className="w-5 h-5" />
               </a>
             )}
@@ -128,13 +101,11 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
 
       {/* Tech Stack */}
       <section className="p-6 sm:p-8 md:p-12 border-b border-border">
-        <h2 className={`text-sm font-mono ${styles.accentClass} mb-4`}>// tech_stack</h2>
+        <h2 className={`text-sm ${accent.text} mb-4`}>// tech_stack</h2>
         <div className="flex flex-wrap gap-2 sm:gap-3">
           {skills.map((skill) => (
-            <div key={skill.name} className="group relative">
-              <div className={`px-3 sm:px-4 py-2 bg-secondary/50 border border-border rounded-lg hover:${styles.accentBorder} transition-colors`}>
-                <span className="font-mono text-xs sm:text-sm">{skill.name}</span>
-              </div>
+            <div key={skill.name} className={`px-3 sm:px-4 py-2 bg-secondary/50 border border-border rounded-lg hover:${accent.border} transition-colors`}>
+              <span className="text-xs sm:text-sm">{skill.name}</span>
             </div>
           ))}
         </div>
@@ -142,23 +113,32 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
 
       {/* Projects */}
       <section className="p-6 sm:p-8 md:p-12 border-b border-border">
-        <h2 className={`text-sm font-mono ${styles.accentClass} mb-6`}>// projects</h2>
+        <h2 className={`text-sm ${accent.text} mb-6`}>// projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {projects.map((project) => (
-            <div key={project.id} className={`p-4 sm:p-5 bg-secondary/30 border border-border rounded-xl hover:${styles.accentBorder} transition-colors group`}>
-              <div className="flex justify-between items-start mb-3">
-                <h3 className={`font-semibold text-sm sm:text-base group-hover:${styles.accentClass} transition-colors`}>{project.title}</h3>
-                {project.link && (
-                  <a href={project.link} className={`text-muted-foreground hover:${styles.accentClass} transition-colors`}>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-              <p className="text-xs sm:text-sm text-muted-foreground mb-4">{project.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className={`px-2 py-1 ${styles.accentBg} ${styles.accentClass} text-xs font-mono rounded`}>{tag}</span>
-                ))}
+            <div key={project.id} className="bg-secondary/30 border border-border rounded-xl overflow-hidden hover:border-primary/30 transition-colors group">
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-32 object-cover"
+                />
+              )}
+              <div className="p-4 sm:p-5">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className={`font-semibold text-sm sm:text-base group-hover:${accent.text} transition-colors`}>{project.title}</h3>
+                  {project.link && (
+                    <a href={project.link} className={`text-muted-foreground hover:${accent.text} transition-colors`}>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground mb-4">{project.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className={`px-2 py-1 ${accent.bg} ${accent.text} text-xs rounded`}>{tag}</span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
@@ -167,14 +147,14 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
 
       {/* Experience */}
       <section className="p-6 sm:p-8 md:p-12 border-b border-border">
-        <h2 className={`text-sm font-mono ${styles.accentClass} mb-6`}>// experience</h2>
+        <h2 className={`text-sm ${accent.text} mb-6`}>// experience</h2>
         <div className="space-y-6">
           {experience.map((exp) => (
             <div key={exp.id} className="flex gap-4">
-              <div className={`w-2 h-2 mt-2 rounded-full bg-current ${styles.accentClass} flex-shrink-0`} />
+              <div className={`w-2 h-2 mt-2 rounded-full ${accent.text} bg-current flex-shrink-0`} />
               <div>
                 <h3 className="font-semibold text-sm sm:text-base">{exp.role}</h3>
-                <p className={`${styles.accentClass} text-sm mb-1`}>{exp.company}</p>
+                <p className={`${accent.text} text-sm mb-1`}>{exp.company}</p>
                 <p className="text-xs text-muted-foreground mb-2">{exp.period}</p>
                 <p className="text-xs sm:text-sm text-muted-foreground">{exp.description}</p>
               </div>
@@ -185,17 +165,17 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
 
       {/* Contact */}
       <section className="p-6 sm:p-8 md:p-12">
-        <h2 className={`text-sm font-mono ${styles.accentClass} mb-4`}>// contact</h2>
+        <h2 className={`text-sm ${accent.text} mb-4`}>// contact</h2>
         <div className="flex flex-wrap gap-3">
           {about.email && (
-            <a href={`mailto:${about.email}`} className={`inline-flex items-center gap-2 px-4 sm:px-6 py-3 ${styles.accentBg} border ${styles.accentBorder} ${styles.accentClass} rounded-xl hover:opacity-80 transition-opacity font-mono text-sm`}>
+            <a href={`mailto:${about.email}`} className={`inline-flex items-center gap-2 px-4 sm:px-6 py-3 ${accent.bg} border ${accent.border} ${accent.text} rounded-xl hover:opacity-80 transition-opacity text-sm`}>
               <Mail className="w-5 h-5" />
               <span className="hidden sm:inline">{about.email}</span>
               <span className="sm:hidden">Email</span>
             </a>
           )}
           {about.whatsapp && (
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 bg-green-500/10 border border-green-500/30 text-green-400 rounded-xl hover:opacity-80 transition-opacity font-mono text-sm">
+            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 bg-green-500/10 border border-green-500/30 text-green-400 rounded-xl hover:opacity-80 transition-opacity text-sm">
               <MessageCircle className="w-5 h-5" />
               <span className="hidden sm:inline">WhatsApp</span>
               <span className="sm:hidden">Chat</span>

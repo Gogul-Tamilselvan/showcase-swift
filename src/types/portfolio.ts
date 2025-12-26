@@ -42,6 +42,12 @@ export interface SocialLinks {
   website: string;
 }
 
+export interface CustomizeData {
+  accentColor: string;
+  fontStyle: string;
+  profileImage: string;
+}
+
 export type TemplateType = 
   | "developer" 
   | "designer" 
@@ -59,6 +65,7 @@ export interface PortfolioData {
   projects: Project[];
   experience: Experience[];
   social: SocialLinks;
+  customize: CustomizeData;
   template: TemplateType;
   published: boolean;
   subdomain: string;
