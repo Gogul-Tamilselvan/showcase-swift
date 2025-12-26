@@ -29,7 +29,9 @@ const DashboardHeader = ({
   const [showShareDialog, setShowShareDialog] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const portfolioUrl = `https://${portfolioData.subdomain}.epiquio.io`;
+  // Get base URL from browser
+  const baseUrl = window.location.origin;
+  const portfolioUrl = `${baseUrl}/portfolio/${portfolioData.subdomain}`;
 
   const handlePublish = async () => {
     setIsPublishing(true);
@@ -65,8 +67,8 @@ const DashboardHeader = ({
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-sm">
             <Globe className="w-4 h-4 text-muted-foreground hidden sm:block" />
-            <span className="text-muted-foreground truncate max-w-[120px] sm:max-w-none">
-              {portfolioData.subdomain}.epiquio.io
+            <span className="text-muted-foreground truncate max-w-[200px] sm:max-w-none">
+              {portfolioUrl}
             </span>
             {portfolioData.published && (
               <span className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-medium rounded-full">
@@ -150,11 +152,8 @@ const DashboardHeader = ({
           <div className="space-y-4 pt-4">
             {/* Current Link Display */}
             <div className="flex items-center rounded-lg overflow-hidden border border-border">
-              <div className="flex-1 px-4 py-3 bg-background text-foreground font-medium">
-                {portfolioData.subdomain}
-              </div>
-              <div className="px-4 py-3 bg-muted text-muted-foreground text-sm border-l border-border">
-                .epiquio.io
+              <div className="flex-1 px-4 py-3 bg-muted text-muted-foreground text-sm truncate">
+                {portfolioUrl}
               </div>
             </div>
             
