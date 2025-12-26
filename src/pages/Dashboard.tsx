@@ -331,6 +331,7 @@ const Dashboard = () => {
             previewMode={previewMode}
             onPreviewModeChange={setPreviewMode}
             onPublish={() => updatePortfolioData("published", !portfolioData.published)}
+            isSaving={saving}
           />
         </div>
 
