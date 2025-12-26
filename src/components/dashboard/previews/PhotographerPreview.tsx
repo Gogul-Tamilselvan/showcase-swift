@@ -13,11 +13,17 @@ const PhotographerPreview = ({ data }: PhotographerPreviewProps) => {
       {/* Full-width Gallery Hero */}
       <section className="relative">
         <div className="grid grid-cols-3 gap-1">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
+          {projects.slice(0, 6).map((project, i) => (
             <div
-              key={i}
-              className={`aspect-square bg-gradient-to-br from-cyan-900/30 to-slate-900 ${i === 1 ? 'col-span-2 row-span-2' : ''}`}
-            />
+              key={project.id}
+              className={`aspect-square ${i === 0 ? 'col-span-2 row-span-2' : ''} overflow-hidden`}
+            >
+              {project.image ? (
+                <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-cyan-900/30 to-slate-900" />
+              )}
+            </div>
           ))}
         </div>
         
@@ -65,7 +71,15 @@ const PhotographerPreview = ({ data }: PhotographerPreviewProps) => {
                 index === 0 ? 'col-span-2 row-span-2' : ''
               }`}
             >
-              <div className={`${index === 0 ? 'aspect-[4/3]' : 'aspect-square'} bg-gradient-to-br from-cyan-900/20 to-slate-800`} />
+              {project.image ? (
+                <img 
+                  src={project.image} 
+                  alt={project.title}
+                  className={`${index === 0 ? 'aspect-[4/3]' : 'aspect-square'} w-full object-cover`}
+                />
+              ) : (
+                <div className={`${index === 0 ? 'aspect-[4/3]' : 'aspect-square'} bg-gradient-to-br from-cyan-900/20 to-slate-800`} />
+              )}
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div className="text-center p-4">
                   <h3 className="font-semibold text-lg mb-1">{project.title}</h3>

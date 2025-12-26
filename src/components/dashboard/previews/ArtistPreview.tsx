@@ -70,7 +70,15 @@ const ArtistPreview = ({ data }: ArtistPreviewProps) => {
                 index === 0 ? 'md:col-span-2 md:row-span-2' : ''
               }`}
             >
-              <div className={`${index === 0 ? 'aspect-square' : 'aspect-square'} bg-gradient-to-br from-orange-900/30 via-rose-900/20 to-violet-900/30`} />
+              {project.image ? (
+                <img 
+                  src={project.image} 
+                  alt={project.title}
+                  className="aspect-square w-full object-cover"
+                />
+              ) : (
+                <div className="aspect-square bg-gradient-to-br from-orange-900/30 via-rose-900/20 to-violet-900/30" />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
                 <div>
                   <h3 className="font-semibold">{project.title}</h3>
