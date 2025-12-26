@@ -14,6 +14,10 @@ interface PreviewPanelProps {
 }
 
 const PreviewPanel = ({ portfolioData, previewMode }: PreviewPanelProps) => {
+  // Get dynamic URL from browser
+  const baseUrl = window.location.origin;
+  const portfolioUrl = `${baseUrl}/portfolio/${portfolioData.subdomain}`;
+
   const renderPreview = () => {
     // Render based on template instead of profession
     switch (portfolioData.template) {
@@ -55,7 +59,7 @@ const PreviewPanel = ({ portfolioData, previewMode }: PreviewPanelProps) => {
             </div>
             <div className="flex-1 flex justify-center">
               <div className="flex items-center gap-2 px-4 py-1.5 bg-secondary rounded-lg text-sm text-muted-foreground">
-                <span className="truncate max-w-[200px] sm:max-w-none">{portfolioData.subdomain}.epiquio.io</span>
+                <span className="truncate max-w-[200px] sm:max-w-none">{portfolioUrl}</span>
               </div>
             </div>
           </div>
