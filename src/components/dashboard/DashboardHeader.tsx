@@ -30,8 +30,8 @@ const DashboardHeader = ({
       {/* Left Section */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2 text-sm">
-          <Globe className="w-4 h-4 text-muted-foreground" />
-          <span className="text-muted-foreground">
+          <Globe className="w-4 h-4 text-muted-foreground hidden sm:block" />
+          <span className="text-muted-foreground truncate max-w-[120px] sm:max-w-none">
             {portfolioData.subdomain}.epiquio.io
           </span>
           {portfolioData.published && (
@@ -69,8 +69,8 @@ const DashboardHeader = ({
       </div>
 
       {/* Right Section */}
-      <div className="flex items-center gap-3">
-        <Button variant="ghost" size="sm">
+      <div className="flex items-center gap-2 sm:gap-3">
+        <Button variant="ghost" size="sm" className="hidden sm:flex">
           <Eye className="w-4 h-4 mr-2" />
           Preview
         </Button>
@@ -83,7 +83,7 @@ const DashboardHeader = ({
           {isPublishing ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Publishing...
+              <span className="hidden sm:inline">Publishing...</span>
             </>
           ) : portfolioData.published ? (
             "Unpublish"

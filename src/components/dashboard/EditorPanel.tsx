@@ -91,8 +91,8 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
   };
 
   return (
-    <div className="w-[420px] border-r border-border bg-card overflow-y-auto">
-      <div className="p-6">{renderEditor()}</div>
+    <div className="w-full lg:w-[380px] xl:w-[420px] 2xl:w-[480px] border-r border-border bg-card overflow-y-auto flex-1 lg:flex-none">
+      <div className="p-4 sm:p-6">{renderEditor()}</div>
     </div>
   );
 };

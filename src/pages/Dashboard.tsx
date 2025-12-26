@@ -4,6 +4,9 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import EditorPanel from "@/components/dashboard/EditorPanel";
 import PreviewPanel from "@/components/dashboard/PreviewPanel";
 import { PortfolioData } from "@/types/portfolio";
+import { Menu } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
 
 const initialPortfolioData: PortfolioData = {
   hero: {
@@ -82,6 +85,8 @@ const Dashboard = () => {
   const [activeSection, setActiveSection] = useState("profession");
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileView, setMobileView] = useState<"editor" | "preview">("editor");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const updatePortfolioData = (section: keyof PortfolioData, data: any) => {
     setPortfolioData((prev) => ({
@@ -90,38 +95,104 @@ const Dashboard = () => {
     }));
   };
 
+  const handleSectionChange = (section: string) => {
+    setActiveSection(section);
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <div className="min-h-screen bg-background flex">
-      {/* Sidebar */}
-      <DashboardSidebar
-        isOpen={sidebarOpen}
-        onToggle={() => setSidebarOpen(!sidebarOpen)}
-        activeSection={activeSection}
-        onSectionChange={setActiveSection}
-      />
+    <div className="min-h-screen bg-background flex flex-col lg:flex-row">
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:block">
+        <DashboardSidebar
+          isOpen={sidebarOpen}
+          onToggle={() => setSidebarOpen(!sidebarOpen)}
+          activeSection={activeSection}
+          onSectionChange={setActiveSection}
+        />
+      </div>
+
+      {/* Mobile Header with Menu */}
+      <div className="lg:hidden flex items-center justify-between p-3 border-b border-border bg-card">
+        <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Menu className="w-5 h-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="p-0 w-72">
+            <DashboardSidebar
+              isOpen={true}
+              onToggle={() => {}}
+              activeSection={activeSection}
+              onSectionChange={handleSectionChange}
+            />
+          </SheetContent>
+        </Sheet>
+
+        {/* Mobile View Toggle */}
+        <div className="flex items-center gap-1 bg-muted p-1 rounded-lg">
+          <button
+            onClick={() => setMobileView("editor")}
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              mobileView === "editor"
+                ? "bg-background shadow-sm"
+                : "hover:bg-background/50"
+            }`}
+          >
+            Edit
+          </button>
+          <button
+            onClick={() => setMobileView("preview")}
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              mobileView === "preview"
+                ? "bg-background shadow-sm"
+                : "hover:bg-background/50"
+            }`}
+          >
+            Preview
+          </button>
+        </div>
+
+        <Button
+          variant={portfolioData.published ? "secondary" : "hero"}
+          size="sm"
+          onClick={() => updatePortfolioData("published", !portfolioData.published)}
+        >
+          {portfolioData.published ? "Unpublish" : "Publish"}
+        </Button>
+      </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">
-        <DashboardHeader
-          portfolioData={portfolioData}
-          previewMode={previewMode}
-          onPreviewModeChange={setPreviewMode}
-          onPublish={() => updatePortfolioData("published", !portfolioData.published)}
-        />
-
-        <div className="flex-1 flex overflow-hidden">
-          {/* Editor Panel */}
-          <EditorPanel
-            portfolioData={portfolioData}
-            activeSection={activeSection}
-            onUpdate={updatePortfolioData}
-          />
-
-          {/* Preview Panel */}
-          <PreviewPanel
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Desktop Header */}
+        <div className="hidden lg:block">
+          <DashboardHeader
             portfolioData={portfolioData}
             previewMode={previewMode}
+            onPreviewModeChange={setPreviewMode}
+            onPublish={() => updatePortfolioData("published", !portfolioData.published)}
           />
+        </div>
+
+        {/* Content Area */}
+        <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+          {/* Editor Panel - Mobile shows based on mobileView, Desktop always shows */}
+          <div className={`${mobileView === "editor" ? "flex" : "hidden"} lg:flex flex-col flex-1 lg:flex-none`}>
+            <EditorPanel
+              portfolioData={portfolioData}
+              activeSection={activeSection}
+              onUpdate={updatePortfolioData}
+            />
+          </div>
+
+          {/* Preview Panel - Mobile shows based on mobileView, Desktop always shows */}
+          <div className={`${mobileView === "preview" ? "flex" : "hidden"} lg:flex flex-col flex-1`}>
+            <PreviewPanel
+              portfolioData={portfolioData}
+              previewMode={previewMode}
+            />
+          </div>
         </div>
       </div>
     </div>
