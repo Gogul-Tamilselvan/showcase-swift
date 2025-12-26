@@ -10,89 +10,7 @@ import ArtistPreview from "@/components/dashboard/previews/ArtistPreview";
 import FreelancerPreview from "@/components/dashboard/previews/FreelancerPreview";
 import StudentPreview from "@/components/dashboard/previews/StudentPreview";
 import { Loader2 } from "lucide-react";
-
-// Demo portfolio data - in production this would come from a database
-const demoPortfolios: Record<string, PortfolioData> = {
-  johndeveloper: {
-    hero: {
-      name: "John Developer",
-      title: "Full Stack Developer",
-      subtitle: "Building beautiful, scalable web applications",
-      avatarInitials: "JD",
-    },
-    about: {
-      description:
-        "I'm a passionate developer with 5+ years of experience building web applications. I specialize in React, TypeScript, and Node.js.",
-      location: "San Francisco, CA",
-      email: "john@example.com",
-      whatsapp: "+1 234 567 8900",
-      available: true,
-    },
-    skills: [
-      { name: "React", level: 90 },
-      { name: "TypeScript", level: 85 },
-      { name: "Node.js", level: 80 },
-      { name: "Python", level: 75 },
-      { name: "AWS", level: 70 },
-    ],
-    projects: [
-      {
-        id: "1",
-        title: "E-commerce Platform",
-        description: "A full-featured e-commerce platform with payment integration",
-        tags: ["React", "Node.js", "Stripe"],
-        link: "#",
-        image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600",
-      },
-      {
-        id: "2",
-        title: "Task Management App",
-        description: "Real-time collaborative task management application",
-        tags: ["React", "Firebase", "TypeScript"],
-        link: "#",
-        image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600",
-      },
-      {
-        id: "3",
-        title: "Analytics Dashboard",
-        description: "Data visualization dashboard for business metrics",
-        tags: ["React", "D3.js", "Python"],
-        link: "#",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600",
-      },
-    ],
-    experience: [
-      {
-        id: "1",
-        company: "Tech Corp",
-        role: "Senior Developer",
-        period: "2022 - Present",
-        description: "Leading frontend development for the main product",
-      },
-      {
-        id: "2",
-        company: "Startup Inc",
-        role: "Full Stack Developer",
-        period: "2020 - 2022",
-        description: "Built and maintained multiple web applications",
-      },
-    ],
-    social: {
-      github: "https://github.com",
-      linkedin: "https://linkedin.com",
-      twitter: "https://twitter.com",
-      website: "",
-    },
-    customize: {
-      accentColor: "emerald",
-      fontStyle: "modern",
-      profileImage: "",
-    },
-    template: "developer",
-    published: true,
-    subdomain: "johndeveloper",
-  },
-};
+import { getPortfolioBySubdomain } from "@/lib/portfolioService";
 
 const Portfolio = () => {
   const { subdomain } = useParams<{ subdomain: string }>();
@@ -101,21 +19,30 @@ const Portfolio = () => {
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
-    // Simulate fetching portfolio data
     const fetchPortfolio = async () => {
+      if (!subdomain) {
+        setNotFound(true);
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       
-      // Simulate network delay
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      
-      if (subdomain && demoPortfolios[subdomain]) {
-        setPortfolioData(demoPortfolios[subdomain]);
-        setNotFound(false);
-      } else {
+      try {
+        const data = await getPortfolioBySubdomain(subdomain);
+        
+        if (data) {
+          setPortfolioData(data);
+          setNotFound(false);
+        } else {
+          setNotFound(true);
+        }
+      } catch (error) {
+        console.error("Error fetching portfolio:", error);
         setNotFound(true);
+      } finally {
+        setLoading(false);
       }
-      
-      setLoading(false);
     };
 
     fetchPortfolio();
