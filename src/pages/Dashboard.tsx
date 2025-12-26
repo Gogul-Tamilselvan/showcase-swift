@@ -20,6 +20,7 @@ const initialPortfolioData: PortfolioData = {
       "I'm a passionate developer with 5+ years of experience building web applications. I specialize in React, TypeScript, and Node.js.",
     location: "San Francisco, CA",
     email: "john@example.com",
+    whatsapp: "+1 234 567 8900",
     available: true,
   },
   skills: [

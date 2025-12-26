@@ -9,6 +9,7 @@ export interface AboutData {
   description: string;
   location: string;
   email: string;
+  whatsapp: string;
   available: boolean;
 }
 
