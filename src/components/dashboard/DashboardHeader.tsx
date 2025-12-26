@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Monitor, Smartphone, Globe, Eye, Loader2, Share2, Copy, Check, ExternalLink } from "lucide-react";
+import { Monitor, Smartphone, Globe, Loader2, Share2, Copy, Check, ExternalLink, LogOut, Cloud } from "lucide-react";
 import { PortfolioData } from "@/types/portfolio";
 import { useState } from "react";
 import {
@@ -9,14 +9,15 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface DashboardHeaderProps {
   portfolioData: PortfolioData;
   previewMode: "desktop" | "mobile";
   onPreviewModeChange: (mode: "desktop" | "mobile") => void;
   onPublish: () => void;
+  isSaving?: boolean;
 }
 
 const DashboardHeader = ({
@@ -24,7 +25,9 @@ const DashboardHeader = ({
   previewMode,
   onPreviewModeChange,
   onPublish,
+  isSaving = false,
 }: DashboardHeaderProps) => {
+  const { logout } = useAuth();
   const [isPublishing, setIsPublishing] = useState(false);
   const [showShareDialog, setShowShareDialog] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -106,6 +109,14 @@ const DashboardHeader = ({
 
         {/* Right Section */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Saving Indicator */}
+          {isSaving && (
+            <div className="flex items-center gap-2 text-muted-foreground text-sm">
+              <Cloud className="w-4 h-4 animate-pulse" />
+              <span className="hidden sm:inline">Saving...</span>
+            </div>
+          )}
+          
           {portfolioData.published && (
             <Button 
               variant="ghost" 
@@ -133,6 +144,17 @@ const DashboardHeader = ({
             ) : (
               "Publish"
             )}
+          </Button>
+          
+          {/* Logout Button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={logout}
+            className="text-muted-foreground hover:text-foreground"
+            title="Sign out"
+          >
+            <LogOut className="w-4 h-4" />
           </Button>
         </div>
       </header>
