@@ -42,7 +42,7 @@ const SettingsPanel = ({ subdomain, onChange }: SettingsPanelProps) => {
               className="rounded-r-none"
             />
             <span className="px-3 flex items-center bg-muted border border-l-0 border-input rounded-r-lg text-sm text-muted-foreground">
-              .foliofy.io
+              .epiquio.io
             </span>
           </div>
         </div>

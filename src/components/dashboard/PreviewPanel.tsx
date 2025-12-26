@@ -54,7 +54,7 @@ const PreviewPanel = ({ portfolioData, previewMode }: PreviewPanelProps) => {
             </div>
             <div className="flex-1 flex justify-center">
               <div className="flex items-center gap-2 px-4 py-1.5 bg-secondary rounded-lg text-sm text-muted-foreground">
-                <span>{portfolioData.subdomain}.foliofy.io</span>
+                <span>{portfolioData.subdomain}.epiquio.io</span>
               </div>
             </div>
           </div>

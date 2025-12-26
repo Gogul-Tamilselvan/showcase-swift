@@ -88,7 +88,7 @@ const HeroSection = () => {
                 </div>
                 <div className="flex-1 flex justify-center">
                   <div className="flex items-center gap-2 px-4 py-1.5 bg-secondary rounded-lg text-sm text-muted-foreground">
-                    <span>foliofy.io/builder</span>
+                    <span>epiquio.io/builder</span>
                   </div>
                 </div>
               </div>
@@ -99,7 +99,7 @@ const HeroSection = () => {
                 <div className="hidden md:flex w-56 border-r border-border bg-secondary/30 flex-col p-4">
                   <div className="flex items-center gap-2 mb-6">
                     <div className="w-6 h-6 rounded gradient-primary" />
-                    <span className="font-semibold text-sm">Foliofy</span>
+                    <span className="font-semibold text-sm">Epiquio</span>
                   </div>
                   <div className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Options</div>
                   {["Templates", "Sections", "Settings", "Download"].map((item, i) => (

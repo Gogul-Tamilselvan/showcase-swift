@@ -57,7 +57,7 @@ const DashboardSidebar = ({
           <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center flex-shrink-0">
             <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
-          {isOpen && <span className="text-lg font-display font-bold">Foliofy</span>}
+          {isOpen && <span className="text-lg font-display font-bold">Epiquio</span>}
         </Link>
       </div>
 

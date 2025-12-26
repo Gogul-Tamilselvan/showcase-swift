@@ -32,7 +32,7 @@ const DashboardHeader = ({
         <div className="flex items-center gap-2 text-sm">
           <Globe className="w-4 h-4 text-muted-foreground" />
           <span className="text-muted-foreground">
-            {portfolioData.subdomain}.foliofy.io
+            {portfolioData.subdomain}.epiquio.io
           </span>
           {portfolioData.published && (
             <span className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-medium rounded-full">
