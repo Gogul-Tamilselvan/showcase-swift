@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
@@ -10,10 +10,7 @@ const Navbar = () => {
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl">
       <nav className="flex items-center justify-between px-6 py-3 bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-primary-foreground" />
-          </div>
+        <Link to="/" className="flex items-center">
           <span className="text-lg font-display font-bold text-foreground">Epiquio</span>
         </Link>
 
