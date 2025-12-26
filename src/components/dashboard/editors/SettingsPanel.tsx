@@ -2,7 +2,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Globe, Lock, Trash2 } from "lucide-react";
+import { Globe, Lock, Trash2, Copy, Check } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 interface SettingsPanelProps {
   subdomain: string;
@@ -10,6 +12,23 @@ interface SettingsPanelProps {
 }
 
 const SettingsPanel = ({ subdomain, onChange }: SettingsPanelProps) => {
+  const [copied, setCopied] = useState(false);
+  
+  // Get dynamic URL from browser
+  const baseUrl = window.location.origin;
+  const portfolioUrl = `${baseUrl}/portfolio/${subdomain}`;
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolioUrl);
+      setCopied(true);
+      toast.success("Link copied to clipboard!");
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      toast.error("Failed to copy link");
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -19,7 +38,7 @@ const SettingsPanel = ({ subdomain, onChange }: SettingsPanelProps) => {
         </p>
       </div>
 
-      {/* Subdomain */}
+      {/* Portfolio URL */}
       <div className="space-y-4 p-4 rounded-lg border border-border">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -32,18 +51,36 @@ const SettingsPanel = ({ subdomain, onChange }: SettingsPanelProps) => {
             </p>
           </div>
         </div>
+        
+        {/* Subdomain Input */}
         <div className="space-y-2">
           <Label htmlFor="subdomain">Subdomain</Label>
-          <div className="flex">
-            <Input
-              id="subdomain"
-              value={subdomain}
-              onChange={(e) => onChange(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
-              className="rounded-r-none"
-            />
-            <span className="px-3 flex items-center bg-muted border border-l-0 border-input rounded-r-lg text-sm text-muted-foreground">
-              .epiquio.io
-            </span>
+          <Input
+            id="subdomain"
+            value={subdomain}
+            onChange={(e) => onChange(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
+          />
+        </div>
+
+        {/* Full URL Display */}
+        <div className="space-y-2">
+          <Label>Your Link</Label>
+          <div className="flex items-center gap-2">
+            <div className="flex-1 px-3 py-2 bg-muted rounded-lg text-sm text-muted-foreground truncate">
+              {portfolioUrl}
+            </div>
+            <Button
+              variant="secondary"
+              size="icon"
+              onClick={copyToClipboard}
+              className="shrink-0"
+            >
+              {copied ? (
+                <Check className="w-4 h-4 text-primary" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )}
+            </Button>
           </div>
         </div>
       </div>
