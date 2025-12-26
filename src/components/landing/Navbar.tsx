@@ -14,7 +14,7 @@ const Navbar = () => {
           <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
             <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
-          <span className="text-lg font-display font-bold text-foreground">Foliofy</span>
+          <span className="text-lg font-display font-bold text-foreground">Epiquio</span>
         </Link>
 
         {/* Desktop Navigation */}

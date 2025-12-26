@@ -11,9 +11,9 @@ const plans = [
     features: [
       { text: "1 portfolio", included: true },
       { text: "3 templates", included: true },
-      { text: "Foliofy subdomain", included: true },
+      { text: "Epiquio subdomain", included: true },
       { text: "Contact form", included: true },
-      { text: "Foliofy branding", included: true },
+      { text: "Epiquio branding", included: true },
       { text: "Custom domain", included: false },
       { text: "Analytics", included: false },
       { text: "Remove branding", included: false },

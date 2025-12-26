@@ -12,7 +12,7 @@ const Footer = () => {
               <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-primary-foreground" />
               </div>
-              <span className="text-lg font-display font-bold">Foliofy</span>
+              <span className="text-lg font-display font-bold">Epiquio</span>
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
               Create beautiful portfolio websites in minutes. No coding required.
@@ -115,7 +115,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2024 Foliofy. All rights reserved.
+            © 2024 Epiquio. All rights reserved.
           </p>
           <p className="text-sm text-muted-foreground">
             Made with ❤️ for creators worldwide
