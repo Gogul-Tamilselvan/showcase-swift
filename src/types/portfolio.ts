@@ -42,7 +42,7 @@ export interface SocialLinks {
   website: string;
 }
 
-export type ProfessionType = 
+export type TemplateType = 
   | "developer" 
   | "designer" 
   | "photographer" 
@@ -59,20 +59,7 @@ export interface PortfolioData {
   projects: Project[];
   experience: Experience[];
   social: SocialLinks;
-  template: string;
-  profession: ProfessionType;
+  template: TemplateType;
   published: boolean;
   subdomain: string;
-}
-
-export interface ProfessionTemplate {
-  id: ProfessionType;
-  name: string;
-  icon: string;
-  description: string;
-  gradient: string;
-  accentColor: string;
-  sections: string[];
-  sampleTitle: string;
-  sampleSubtitle: string;
 }

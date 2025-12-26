@@ -15,7 +15,8 @@ interface PreviewPanelProps {
 
 const PreviewPanel = ({ portfolioData, previewMode }: PreviewPanelProps) => {
   const renderPreview = () => {
-    switch (portfolioData.profession) {
+    // Render based on template instead of profession
+    switch (portfolioData.template) {
       case "developer":
         return <DeveloperPreview data={portfolioData} />;
       case "designer":

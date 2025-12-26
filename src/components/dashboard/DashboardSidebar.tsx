@@ -10,7 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutTemplate,
-  UserCircle,
   Phone
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -23,7 +22,7 @@ interface DashboardSidebarProps {
 }
 
 const menuItems = [
-  { id: "profession", label: "Profession", icon: UserCircle },
+  { id: "templates", label: "Templates", icon: LayoutTemplate },
   { id: "hero", label: "Hero Section", icon: User },
   { id: "about", label: "About Me", icon: FileText },
   { id: "skills", label: "Skills", icon: Code },
@@ -33,7 +32,6 @@ const menuItems = [
 ];
 
 const bottomItems = [
-  { id: "templates", label: "Templates", icon: LayoutTemplate },
   { id: "contact", label: "Contact", icon: Phone },
   { id: "settings", label: "Settings", icon: Settings },
 ];
