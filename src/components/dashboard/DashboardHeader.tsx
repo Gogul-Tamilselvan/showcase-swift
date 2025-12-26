@@ -150,10 +150,10 @@ const DashboardHeader = ({
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
-            {/* URL Display - scrollable on mobile */}
-            <div className="rounded-lg border border-border bg-muted p-3 overflow-x-auto">
-              <p className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
-                {portfolioUrl}
+            {/* URL Display - short path */}
+            <div className="rounded-lg border border-border bg-muted p-3 text-center">
+              <p className="text-sm sm:text-base text-foreground font-medium">
+                /portfolio/{portfolioData.subdomain}
               </p>
             </div>
             
