@@ -7,7 +7,7 @@ import ProjectsEditor from "./editors/ProjectsEditor";
 import ExperienceEditor from "./editors/ExperienceEditor";
 import SocialEditor from "./editors/SocialEditor";
 import TemplatesPanel from "./editors/TemplatesPanel";
-import MessagesPanel from "./editors/MessagesPanel";
+import ContactEditor from "./editors/ContactEditor";
 import SettingsPanel from "./editors/SettingsPanel";
 
 interface EditorPanelProps {
@@ -76,8 +76,13 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
             onChange={(template) => onUpdate("template", template)}
           />
         );
-      case "messages":
-        return <MessagesPanel />;
+      case "contact":
+        return (
+          <ContactEditor
+            whatsapp={portfolioData.about.whatsapp}
+            onChange={(whatsapp) => onUpdate("about", { ...portfolioData.about, whatsapp })}
+          />
+        );
       case "settings":
         return (
           <SettingsPanel

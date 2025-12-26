@@ -9,9 +9,9 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  Inbox,
   LayoutTemplate,
-  UserCircle
+  UserCircle,
+  Phone
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -34,7 +34,7 @@ const menuItems = [
 
 const bottomItems = [
   { id: "templates", label: "Templates", icon: LayoutTemplate },
-  { id: "messages", label: "Messages", icon: Inbox },
+  { id: "contact", label: "Contact", icon: Phone },
   { id: "settings", label: "Settings", icon: Settings },
 ];
 
