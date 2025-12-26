@@ -1,5 +1,4 @@
 import { 
-  Sparkles, 
   User, 
   FileText, 
   Code, 
@@ -67,10 +66,7 @@ const DashboardSidebar = ({
     >
       {/* Logo */}
       <div className="p-4 border-b border-border">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-4 h-4 text-primary-foreground" />
-          </div>
+        <Link to="/" className="flex items-center">
           {isOpen && <span className="text-lg font-display font-bold">Epiquio</span>}
         </Link>
       </div>
