@@ -11,24 +11,28 @@ import {
   ChevronRight,
   LayoutTemplate,
   Phone,
-  Palette
+  Palette,
+  Image,
+  PenTool
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getTemplateConfig } from "@/config/templateConfig";
 
 interface DashboardSidebarProps {
   isOpen: boolean;
   onToggle: () => void;
   activeSection: string;
   onSectionChange: (section: string) => void;
+  currentTemplate: string;
 }
 
-const menuItems = [
+const allMenuItems = [
   { id: "templates", label: "Templates", icon: LayoutTemplate },
   { id: "customize", label: "Customize", icon: Palette },
   { id: "hero", label: "Hero Section", icon: User },
   { id: "about", label: "About Me", icon: FileText },
   { id: "skills", label: "Skills", icon: Code },
-  { id: "projects", label: "Projects", icon: FolderOpen },
+  { id: "projects", label: "Projects", icon: FolderOpen, dynamicLabel: true },
   { id: "experience", label: "Experience", icon: Briefcase },
   { id: "social", label: "Social Links", icon: Link2 },
 ];
@@ -43,7 +47,18 @@ const DashboardSidebar = ({
   onToggle,
   activeSection,
   onSectionChange,
+  currentTemplate,
 }: DashboardSidebarProps) => {
+  const config = getTemplateConfig(currentTemplate);
+  
+  // Filter menu items based on template config
+  const menuItems = allMenuItems.filter(item => config.sections.includes(item.id)).map(item => {
+    if (item.dynamicLabel && item.id === "projects") {
+      return { ...item, label: config.projectsConfig.label };
+    }
+    return item;
+  });
+
   return (
     <aside
       className={`relative bg-card border-r border-border transition-all duration-300 flex flex-col h-full lg:h-screen ${

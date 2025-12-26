@@ -114,6 +114,7 @@ const Dashboard = () => {
           onToggle={() => setSidebarOpen(!sidebarOpen)}
           activeSection={activeSection}
           onSectionChange={setActiveSection}
+          currentTemplate={portfolioData.template}
         />
       </div>
 
@@ -131,6 +132,7 @@ const Dashboard = () => {
               onToggle={() => {}}
               activeSection={activeSection}
               onSectionChange={handleSectionChange}
+              currentTemplate={portfolioData.template}
             />
           </SheetContent>
         </Sheet>
