@@ -220,33 +220,35 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Mobile Share Dialog */}
+      {/* Share Dialog */}
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md mx-4">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Share2 className="w-5 h-5 text-primary" />
+            <DialogTitle className="flex items-center gap-2 text-base sm:text-lg">
+              <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0" />
               Your portfolio is live!
             </DialogTitle>
-            <DialogDescription>
-              Share your portfolio with the world. Anyone with this link can view it.
+            <DialogDescription className="text-xs sm:text-sm">
+              Share your portfolio with the world.
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4 pt-4">
-            <div className="flex items-center rounded-lg overflow-hidden border border-border">
-              <div className="flex-1 px-4 py-3 bg-muted text-muted-foreground text-sm truncate">
+          <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
+            {/* URL Display - scrollable on mobile */}
+            <div className="rounded-lg border border-border bg-muted p-3 overflow-x-auto">
+              <p className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
                 {portfolioUrl}
-              </div>
+              </p>
             </div>
             
-            <div className="flex gap-2">
+            {/* Buttons - stack on very small screens */}
+            <div className="flex flex-col sm:flex-row gap-2">
               <Button
                 variant="outline"
                 className="flex-1"
                 onClick={openInNewTab}
               >
                 <ExternalLink className="w-4 h-4 mr-2" />
-                Open Portfolio
+                Open
               </Button>
               <Button
                 variant="hero"
