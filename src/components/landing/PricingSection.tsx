@@ -19,7 +19,7 @@ const plans = [
       { text: "Remove branding", included: false },
     ],
     cta: "Start Free",
-    variant: "hero-outline" as const,
+    variant: "dark" as const,
     popular: false,
   },
   {
@@ -57,23 +57,25 @@ const plans = [
       { text: "Advanced analytics", included: true },
     ],
     cta: "Contact Sales",
-    variant: "hero-outline" as const,
+    variant: "dark" as const,
     popular: false,
   },
 ];
 
 const PricingSection = () => {
   return (
-    <section id="pricing" className="py-24 bg-secondary/30">
-      <div className="container mx-auto px-4">
+    <section id="pricing" className="py-24 relative noise-bg">
+      <div className="absolute inset-0 gradient-glow opacity-20" />
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+          <span className="inline-block px-4 py-1.5 bg-secondary border border-border rounded-full text-xs font-medium uppercase tracking-wider text-muted-foreground mb-4">
             Pricing
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-            Simple, Transparent
-            <span className="text-gradient-primary"> Pricing</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
+            Simple, Transparent{" "}
+            <span className="text-gradient-gold">Pricing</span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Start free and upgrade when you need more. No hidden fees, no surprises.
@@ -81,20 +83,20 @@ const PricingSection = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`relative bg-card rounded-2xl p-8 border transition-all duration-300 hover:-translate-y-1 ${
+              className={`relative rounded-2xl p-8 border transition-all duration-300 hover:-translate-y-1 ${
                 plan.popular
-                  ? "border-primary shadow-large shadow-glow"
-                  : "border-border/50 hover:border-primary/30 hover:shadow-large"
+                  ? "bg-card border-primary/30 shadow-glow"
+                  : "bg-card/50 border-border hover:border-primary/20"
               }`}
             >
               {/* Popular Badge */}
               {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <span className="px-4 py-1.5 gradient-primary text-primary-foreground text-sm font-medium rounded-full">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <span className="px-4 py-1 gradient-primary text-primary-foreground text-xs font-medium rounded-full">
                     Most Popular
                   </span>
                 </div>
@@ -104,7 +106,7 @@ const PricingSection = () => {
               <div className="text-center mb-8">
                 <h3 className="text-xl font-semibold mb-2">{plan.name}</h3>
                 <div className="flex items-baseline justify-center gap-1 mb-2">
-                  <span className="text-4xl font-bold">{plan.price}</span>
+                  <span className="text-4xl font-display font-bold">{plan.price}</span>
                   <span className="text-muted-foreground">{plan.period}</span>
                 </div>
                 <p className="text-sm text-muted-foreground">{plan.description}</p>
@@ -115,7 +117,7 @@ const PricingSection = () => {
                 {plan.features.map((feature, index) => (
                   <li key={index} className="flex items-center gap-3">
                     {feature.included ? (
-                      <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
                         <Check className="w-3 h-3 text-primary" />
                       </div>
                     ) : (
@@ -123,7 +125,7 @@ const PricingSection = () => {
                         <X className="w-3 h-3 text-muted-foreground" />
                       </div>
                     )}
-                    <span className={feature.included ? "text-foreground" : "text-muted-foreground"}>
+                    <span className={`text-sm ${feature.included ? "text-foreground" : "text-muted-foreground"}`}>
                       {feature.text}
                     </span>
                   </li>
@@ -141,8 +143,8 @@ const PricingSection = () => {
         </div>
 
         {/* Money Back Guarantee */}
-        <p className="text-center text-muted-foreground mt-12">
-          💰 14-day money-back guarantee. No questions asked.
+        <p className="text-center text-muted-foreground mt-12 text-sm">
+          14-day money-back guarantee. No questions asked.
         </p>
       </div>
     </section>

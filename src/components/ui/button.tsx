@@ -5,29 +5,30 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg hover:-translate-y-0.5",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-glow-gold",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-md",
         outline:
-          "border-2 border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-border bg-transparent hover:bg-secondary hover:text-foreground",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        ghost: "hover:bg-secondary hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "gradient-primary text-primary-foreground shadow-lg shadow-glow hover:shadow-xl hover:-translate-y-1 font-semibold",
-        "hero-outline": "border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground font-semibold",
-        accent: "gradient-accent text-accent-foreground shadow-lg shadow-accent-glow hover:shadow-xl hover:-translate-y-1 font-semibold",
-        glass: "bg-background/60 backdrop-blur-md border border-border/50 hover:bg-background/80 text-foreground",
+        hero: "bg-transparent border border-primary/50 text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary font-medium shadow-glow hover:shadow-glow-gold-strong",
+        "hero-filled": "gradient-primary text-primary-foreground shadow-lg shadow-glow-gold hover:shadow-glow-gold-strong hover:-translate-y-0.5 font-semibold",
+        gold: "bg-primary text-primary-foreground shadow-glow-gold hover:shadow-glow-gold-strong hover:-translate-y-0.5 font-semibold",
+        glass: "bg-secondary/60 backdrop-blur-md border border-border/50 hover:bg-secondary/80 text-foreground",
+        dark: "bg-card border border-border text-foreground hover:border-primary/50 hover:bg-card/80",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
+        default: "h-10 px-5 py-2",
+        sm: "h-9 rounded-lg px-4",
         lg: "h-12 rounded-xl px-8 text-base",
-        xl: "h-14 rounded-xl px-10 text-lg",
+        xl: "h-14 rounded-2xl px-10 text-lg",
         icon: "h-10 w-10",
       },
     },
