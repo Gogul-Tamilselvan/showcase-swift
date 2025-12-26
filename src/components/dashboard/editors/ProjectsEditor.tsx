@@ -5,19 +5,23 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Project } from "@/types/portfolio";
 import { Plus, Trash2, X, Image } from "lucide-react";
+import { getTemplateConfig } from "@/config/templateConfig";
 
 interface ProjectsEditorProps {
   data: Project[];
   onChange: (data: Project[]) => void;
+  template: string;
 }
 
-const ProjectsEditor = ({ data, onChange }: ProjectsEditorProps) => {
+const ProjectsEditor = ({ data, onChange, template }: ProjectsEditorProps) => {
   const [tagInput, setTagInput] = useState<{ [key: string]: string }>({});
+  const config = getTemplateConfig(template);
+  const projectsConfig = config.projectsConfig;
 
   const addProject = () => {
     const newProject: Project = {
       id: Date.now().toString(),
-      title: "New Project",
+      title: `New ${projectsConfig.label.slice(0, -1)}`,
       description: "",
       tags: [],
       link: "",
@@ -62,9 +66,19 @@ const ProjectsEditor = ({ data, onChange }: ProjectsEditorProps) => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold mb-1">Projects</h2>
+          <h2 className="text-lg font-semibold mb-1">{projectsConfig.label}</h2>
           <p className="text-sm text-muted-foreground">
-            Showcase your best work and achievements.
+            {projectsConfig.label === "Gallery" 
+              ? "Add images to your gallery." 
+              : projectsConfig.label === "Artwork"
+              ? "Showcase your creative work."
+              : projectsConfig.label === "Articles"
+              ? "Share your written content."
+              : projectsConfig.label === "Services"
+              ? "List the services you offer."
+              : projectsConfig.label === "Case Studies"
+              ? "Highlight your successful projects."
+              : "Showcase your best work and achievements."}
           </p>
         </div>
         <Button onClick={addProject} size="sm" variant="secondary">
@@ -88,94 +102,102 @@ const ProjectsEditor = ({ data, onChange }: ProjectsEditorProps) => {
                     onChange={(e) =>
                       updateProject(project.id, { title: e.target.value })
                     }
-                    placeholder="Project name"
+                    placeholder={`${projectsConfig.label.slice(0, -1)} name`}
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Description</Label>
-                  <Textarea
-                    value={project.description}
-                    onChange={(e) =>
-                      updateProject(project.id, { description: e.target.value })
-                    }
-                    placeholder="Brief project description..."
-                    rows={2}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="flex items-center gap-2">
-                    <Image className="w-4 h-4" />
-                    Image URL
-                  </Label>
-                  <Input
-                    value={project.image || ""}
-                    onChange={(e) =>
-                      updateProject(project.id, { image: e.target.value })
-                    }
-                    placeholder="https://example.com/project-image.jpg"
-                  />
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-24 object-cover rounded-lg border border-border mt-2"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = 'none';
-                      }}
-                    />
-                  )}
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Link (optional)</Label>
-                  <Input
-                    value={project.link}
-                    onChange={(e) =>
-                      updateProject(project.id, { link: e.target.value })
-                    }
-                    placeholder="https://..."
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label>Tags</Label>
-                  <div className="flex flex-wrap gap-2 mb-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary text-xs rounded-md"
-                      >
-                        {tag}
-                        <button
-                          onClick={() => removeTag(project.id, tag)}
-                          className="hover:text-destructive"
-                        >
-                          <X className="w-3 h-3" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-2">
-                    <Input
-                      value={tagInput[project.id] || ""}
+                {projectsConfig.showDescription && (
+                  <div className="space-y-2">
+                    <Label>Description</Label>
+                    <Textarea
+                      value={project.description}
                       onChange={(e) =>
-                        setTagInput({ ...tagInput, [project.id]: e.target.value })
+                        updateProject(project.id, { description: e.target.value })
                       }
-                      placeholder="Add tag..."
-                      onKeyDown={(e) => e.key === "Enter" && addTag(project.id)}
-                      className="h-8"
+                      placeholder="Brief description..."
+                      rows={2}
                     />
-                    <Button
-                      onClick={() => addTag(project.id)}
-                      size="sm"
-                      variant="secondary"
-                    >
-                      Add
-                    </Button>
                   </div>
-                </div>
+                )}
+
+                {projectsConfig.showImages && (
+                  <div className="space-y-2">
+                    <Label className="flex items-center gap-2">
+                      <Image className="w-4 h-4" />
+                      Image URL
+                    </Label>
+                    <Input
+                      value={project.image || ""}
+                      onChange={(e) =>
+                        updateProject(project.id, { image: e.target.value })
+                      }
+                      placeholder="https://example.com/image.jpg"
+                    />
+                    {project.image && (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-24 object-cover rounded-lg border border-border mt-2"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                    )}
+                  </div>
+                )}
+
+                {projectsConfig.showLink && (
+                  <div className="space-y-2">
+                    <Label>Link (optional)</Label>
+                    <Input
+                      value={project.link}
+                      onChange={(e) =>
+                        updateProject(project.id, { link: e.target.value })
+                      }
+                      placeholder="https://..."
+                    />
+                  </div>
+                )}
+
+                {projectsConfig.showTags && (
+                  <div className="space-y-2">
+                    <Label>Tags</Label>
+                    <div className="flex flex-wrap gap-2 mb-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-flex items-center gap-1 px-2 py-1 bg-primary/10 text-primary text-xs rounded-md"
+                        >
+                          {tag}
+                          <button
+                            onClick={() => removeTag(project.id, tag)}
+                            className="hover:text-destructive"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <Input
+                        value={tagInput[project.id] || ""}
+                        onChange={(e) =>
+                          setTagInput({ ...tagInput, [project.id]: e.target.value })
+                        }
+                        placeholder="Add tag..."
+                        onKeyDown={(e) => e.key === "Enter" && addTag(project.id)}
+                        className="h-8"
+                      />
+                      <Button
+                        onClick={() => addTag(project.id)}
+                        size="sm"
+                        variant="secondary"
+                      >
+                        Add
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <Button
@@ -193,7 +215,7 @@ const ProjectsEditor = ({ data, onChange }: ProjectsEditorProps) => {
 
       {data.length === 0 && (
         <p className="text-center text-muted-foreground py-8">
-          No projects added yet. Add your first project!
+          No {projectsConfig.label.toLowerCase()} added yet. Add your first one!
         </p>
       )}
     </div>

@@ -38,6 +38,7 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
           <HeroEditor
             data={portfolioData.hero}
             onChange={(data) => onUpdate("hero", data)}
+            template={portfolioData.template}
           />
         );
       case "about":
@@ -45,6 +46,7 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
           <AboutEditor
             data={portfolioData.about}
             onChange={(data) => onUpdate("about", data)}
+            template={portfolioData.template}
           />
         );
       case "skills":
@@ -59,6 +61,7 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
           <ProjectsEditor
             data={portfolioData.projects}
             onChange={(data) => onUpdate("projects", data)}
+            template={portfolioData.template}
           />
         );
       case "experience":
