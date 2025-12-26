@@ -1,110 +1,164 @@
 import { Check } from "lucide-react";
+import { ProfessionType } from "@/types/portfolio";
 
-const templates = [
+interface Template {
+  id: string;
+  name: string;
+  description: string;
+  gradient: string;
+  forProfessions: ProfessionType[];
+}
+
+const templates: Template[] = [
   {
-    id: "developer",
-    name: "Developer Pro",
-    description: "Clean, code-focused design",
+    id: "modern",
+    name: "Modern Pro",
+    description: "Clean lines, bold typography, professional feel",
     gradient: "from-primary/30 to-primary/10",
-    professions: ["Software Engineer", "Full Stack", "DevOps"],
-  },
-  {
-    id: "designer",
-    name: "Creative Canvas",
-    description: "Visual-first layout",
-    gradient: "from-pink-500/30 to-pink-500/10",
-    professions: ["UI/UX Designer", "Product Designer"],
+    forProfessions: ["developer", "designer", "marketer", "freelancer"],
   },
   {
     id: "minimal",
     name: "Minimal Edge",
-    description: "Distraction-free and clean",
-    gradient: "from-blue-500/30 to-blue-500/10",
-    professions: ["Consultant", "Manager"],
+    description: "Less is more, focus on content",
+    gradient: "from-slate-500/30 to-slate-500/10",
+    forProfessions: ["developer", "writer", "freelancer", "student"],
   },
   {
     id: "creative",
     name: "Bold Creative",
-    description: "Stand out with bold colors",
+    description: "Stand out with vibrant colors",
     gradient: "from-orange-500/30 to-orange-500/10",
-    professions: ["Artist", "Animator"],
+    forProfessions: ["designer", "artist", "photographer"],
   },
   {
-    id: "writer",
-    name: "Storyteller",
-    description: "Typography-focused design",
-    gradient: "from-emerald-500/30 to-emerald-500/10",
-    professions: ["Writer", "Journalist"],
-  },
-  {
-    id: "marketer",
-    name: "Growth Pro",
-    description: "Data-driven layout",
-    gradient: "from-violet-500/30 to-violet-500/10",
-    professions: ["Marketing Manager", "Growth"],
-  },
-  {
-    id: "photographer",
-    name: "Gallery",
-    description: "Image-centric gallery",
+    id: "gallery",
+    name: "Gallery Focus",
+    description: "Image-centric with full-screen visuals",
     gradient: "from-cyan-500/30 to-cyan-500/10",
-    professions: ["Photographer", "Videographer"],
+    forProfessions: ["photographer", "artist", "designer"],
   },
   {
-    id: "freelancer",
-    name: "Freelance Hub",
-    description: "Multi-purpose template",
+    id: "editorial",
+    name: "Editorial",
+    description: "Typography-first, magazine-style",
     gradient: "from-amber-500/30 to-amber-500/10",
-    professions: ["Freelancer", "Consultant"],
+    forProfessions: ["writer", "marketer", "freelancer"],
+  },
+  {
+    id: "tech",
+    name: "Tech Stack",
+    description: "Code-focused with terminal aesthetics",
+    gradient: "from-emerald-500/30 to-emerald-500/10",
+    forProfessions: ["developer"],
+  },
+  {
+    id: "corporate",
+    name: "Corporate",
+    description: "Professional and business-ready",
+    gradient: "from-blue-500/30 to-blue-500/10",
+    forProfessions: ["marketer", "freelancer", "student"],
+  },
+  {
+    id: "playful",
+    name: "Playful",
+    description: "Fun and energetic design",
+    gradient: "from-pink-500/30 to-pink-500/10",
+    forProfessions: ["designer", "artist", "student"],
   },
 ];
 
 interface TemplatesPanelProps {
   currentTemplate: string;
+  currentProfession: ProfessionType;
   onChange: (template: string) => void;
 }
 
-const TemplatesPanel = ({ currentTemplate, onChange }: TemplatesPanelProps) => {
+const TemplatesPanel = ({ currentTemplate, currentProfession, onChange }: TemplatesPanelProps) => {
+  const recommendedTemplates = templates.filter((t) => t.forProfessions.includes(currentProfession));
+  const otherTemplates = templates.filter((t) => !t.forProfessions.includes(currentProfession));
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold mb-1">Templates</h2>
+        <h2 className="text-lg font-display font-semibold mb-1">Templates</h2>
         <p className="text-sm text-muted-foreground">
-          Choose a template that fits your profession.
+          Templates recommended for your profession are shown first.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3">
-        {templates.map((template) => (
-          <button
-            key={template.id}
-            onClick={() => onChange(template.id)}
-            className={`relative p-4 rounded-xl border-2 text-left transition-all ${
-              currentTemplate === template.id
-                ? "border-primary bg-primary/5"
-                : "border-border hover:border-primary/30"
-            }`}
-          >
-            {currentTemplate === template.id && (
-              <div className="absolute top-3 right-3 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
-                <Check className="w-3 h-3 text-primary-foreground" />
+      {/* Recommended Templates */}
+      <div>
+        <h3 className="text-sm font-medium text-primary mb-3">Recommended for You</h3>
+        <div className="space-y-3">
+          {recommendedTemplates.map((template) => (
+            <button
+              key={template.id}
+              onClick={() => onChange(template.id)}
+              className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
+                currentTemplate === template.id
+                  ? "border-primary bg-primary/5"
+                  : "border-border hover:border-primary/30"
+              }`}
+            >
+              {currentTemplate === template.id && (
+                <div className="absolute top-3 right-3 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
+                  <Check className="w-3 h-3 text-primary-foreground" />
+                </div>
+              )}
+              <div className={`w-full h-20 rounded-lg bg-gradient-to-br ${template.gradient} mb-3`} />
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-semibold mb-0.5">{template.name}</h3>
+                  <p className="text-xs text-muted-foreground">{template.description}</p>
+                </div>
+                {currentTemplate === template.id && (
+                  <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                    <Check className="w-3 h-3 text-primary-foreground" />
+                  </div>
+                )}
               </div>
-            )}
-            <div className={`w-full h-16 rounded-lg bg-gradient-to-br ${template.gradient} mb-3`} />
-            <h3 className="font-semibold mb-0.5">{template.name}</h3>
-            <p className="text-xs text-muted-foreground mb-2">{template.description}</p>
-            <div className="flex flex-wrap gap-1">
-              {template.professions.map((prof) => (
-                <span key={prof} className="text-xs px-2 py-0.5 bg-secondary rounded">{prof}</span>
-              ))}
-            </div>
-          </button>
-        ))}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {/* Other Templates */}
+      {otherTemplates.length > 0 && (
+        <div>
+          <h3 className="text-sm font-medium text-muted-foreground mb-3">Other Templates</h3>
+          <div className="space-y-3">
+            {otherTemplates.map((template) => (
+              <button
+                key={template.id}
+                onClick={() => onChange(template.id)}
+                className={`w-full p-4 rounded-xl border-2 text-left transition-all opacity-60 hover:opacity-100 ${
+                  currentTemplate === template.id
+                    ? "border-primary bg-primary/5 opacity-100"
+                    : "border-border hover:border-primary/30"
+                }`}
+              >
+                <div className={`w-full h-16 rounded-lg bg-gradient-to-br ${template.gradient} mb-3`} />
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-semibold mb-0.5">{template.name}</h3>
+                    <p className="text-xs text-muted-foreground">{template.description}</p>
+                  </div>
+                  {currentTemplate === template.id && (
+                    <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                      <Check className="w-3 h-3 text-primary-foreground" />
+                    </div>
+                  )}
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="p-4 rounded-lg bg-secondary/50 border border-border">
         <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-primary">Pro tip:</span> Upgrade to Pro to unlock all templates.
+          <span className="font-medium text-primary">Pro tip:</span> Upgrade to unlock all templates and color customization.
         </p>
       </div>
     </div>

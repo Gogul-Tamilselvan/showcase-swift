@@ -1,0 +1,140 @@
+import { PortfolioData } from "@/types/portfolio";
+import { Linkedin, Mail, MapPin, Star, CheckCircle, Clock } from "lucide-react";
+
+interface FreelancerPreviewProps {
+  data: PortfolioData;
+}
+
+const FreelancerPreview = ({ data }: FreelancerPreviewProps) => {
+  const { hero, about, skills, projects, experience, social } = data;
+
+  return (
+    <div className="bg-background text-foreground">
+      {/* Hero with CTA */}
+      <section className="p-8 md:p-12 border-b border-border">
+        <div className="flex flex-col md:flex-row items-center gap-8">
+          <div className="w-28 h-28 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-500/5 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
+            <span className="text-4xl font-display font-bold text-blue-400">{hero.avatarInitials}</span>
+          </div>
+          <div className="flex-1 text-center md:text-left">
+            <h1 className="text-4xl font-display font-bold mb-2">{hero.name}</h1>
+            <p className="text-xl text-blue-400 mb-2">{hero.title}</p>
+            <p className="text-muted-foreground mb-4">{hero.subtitle}</p>
+            
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-4">
+              {about.location && (
+                <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                  <MapPin className="w-4 h-4" />
+                  {about.location}
+                </span>
+              )}
+              {about.available && (
+                <span className="flex items-center gap-1 text-sm text-blue-400">
+                  <Clock className="w-4 h-4" />
+                  Available Now
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+              <a href={`mailto:${about.email}`} className="px-6 py-2.5 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors flex items-center gap-2">
+                <Mail className="w-4 h-4" />
+                Hire Me
+              </a>
+              {social.linkedin && (
+                <a href={social.linkedin} className="px-6 py-2.5 border border-border rounded-lg hover:border-blue-500/50 transition-colors flex items-center gap-2">
+                  <Linkedin className="w-4 h-4" />
+                  Connect
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="p-8 md:p-12 border-b border-border">
+        <h2 className="text-lg font-semibold mb-6 text-center">Services</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {skills.map((skill) => (
+            <div key={skill.name} className="p-4 bg-card border border-border rounded-xl text-center hover:border-blue-500/30 transition-colors">
+              <CheckCircle className="w-6 h-6 text-blue-400 mx-auto mb-2" />
+              <p className="font-medium text-sm">{skill.name}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials Placeholder */}
+      <section className="p-8 md:p-12 bg-secondary/30 border-b border-border">
+        <h2 className="text-lg font-semibold mb-6 text-center">Client Testimonials</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[1, 2].map((i) => (
+            <div key={i} className="p-5 bg-card border border-border rounded-xl">
+              <div className="flex gap-1 mb-3">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star key={s} className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground italic mb-3">"Excellent work and communication throughout the project."</p>
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-secondary" />
+                <div>
+                  <p className="text-sm font-medium">Happy Client</p>
+                  <p className="text-xs text-muted-foreground">Company Name</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section className="p-8 md:p-12 border-b border-border">
+        <h2 className="text-lg font-semibold mb-6">Recent Projects</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {projects.map((project) => (
+            <div key={project.id} className="p-5 bg-card border border-border rounded-xl hover:border-blue-500/30 transition-colors">
+              <h3 className="font-semibold mb-2">{project.title}</h3>
+              <p className="text-sm text-muted-foreground mb-3">{project.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="px-2 py-1 bg-blue-500/10 text-blue-400 text-xs rounded">{tag}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section className="p-8 md:p-12 border-b border-border">
+        <h2 className="text-lg font-semibold mb-6">Experience</h2>
+        <div className="space-y-4">
+          {experience.map((exp) => (
+            <div key={exp.id} className="flex items-start gap-4 p-4 bg-card border border-border rounded-xl">
+              <div className="w-2 h-2 mt-2 rounded-full bg-blue-500 flex-shrink-0" />
+              <div>
+                <h3 className="font-medium">{exp.role}</h3>
+                <p className="text-blue-400 text-sm">{exp.company} • {exp.period}</p>
+                <p className="text-sm text-muted-foreground mt-1">{exp.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="p-8 md:p-12 text-center">
+        <h2 className="text-2xl font-display font-bold mb-2">Ready to Start a Project?</h2>
+        <p className="text-muted-foreground mb-6">I typically respond within 24 hours</p>
+        <a href={`mailto:${about.email}`} className="inline-flex items-center gap-2 px-8 py-3 bg-blue-500 text-white rounded-xl font-medium hover:bg-blue-600 transition-colors">
+          <Mail className="w-5 h-5" />
+          Get in Touch
+        </a>
+      </section>
+    </div>
+  );
+};
+
+export default FreelancerPreview;

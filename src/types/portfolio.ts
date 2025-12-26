@@ -41,6 +41,16 @@ export interface SocialLinks {
   website: string;
 }
 
+export type ProfessionType = 
+  | "developer" 
+  | "designer" 
+  | "photographer" 
+  | "writer" 
+  | "marketer" 
+  | "artist" 
+  | "freelancer" 
+  | "student";
+
 export interface PortfolioData {
   hero: HeroData;
   about: AboutData;
@@ -49,6 +59,19 @@ export interface PortfolioData {
   experience: Experience[];
   social: SocialLinks;
   template: string;
+  profession: ProfessionType;
   published: boolean;
   subdomain: string;
+}
+
+export interface ProfessionTemplate {
+  id: ProfessionType;
+  name: string;
+  icon: string;
+  description: string;
+  gradient: string;
+  accentColor: string;
+  sections: string[];
+  sampleTitle: string;
+  sampleSubtitle: string;
 }
