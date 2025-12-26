@@ -1,26 +1,24 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CTASection = () => {
   return (
-    <section className="py-24">
+    <section className="py-24 relative">
       <div className="container mx-auto px-4">
         <div className="relative max-w-4xl mx-auto">
-          {/* Background */}
-          <div className="absolute inset-0 gradient-primary rounded-3xl opacity-10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5 rounded-3xl" />
+          {/* Glow Background */}
+          <div className="absolute -inset-4 bg-gradient-to-r from-primary/10 via-primary/20 to-primary/10 rounded-3xl blur-3xl opacity-50" />
           
           {/* Content */}
-          <div className="relative bg-card/80 backdrop-blur-sm rounded-3xl p-8 md:p-16 border border-border/50 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium">Ready to launch?</span>
-            </div>
+          <div className="relative bg-card rounded-3xl p-8 md:p-16 border border-border text-center">
+            <span className="inline-block px-4 py-1.5 bg-secondary border border-border rounded-full text-xs font-medium uppercase tracking-wider text-muted-foreground mb-6">
+              Ready to launch?
+            </span>
             
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-              Your Portfolio is
-              <span className="text-gradient-primary"> Waiting</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
+              Your Portfolio is{" "}
+              <span className="text-gradient-gold">Waiting</span>
             </h2>
             
             <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-10">
