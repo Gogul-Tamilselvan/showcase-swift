@@ -1,4 +1,5 @@
 import { PortfolioData } from "@/types/portfolio";
+import ProfessionSelector from "./editors/ProfessionSelector";
 import HeroEditor from "./editors/HeroEditor";
 import AboutEditor from "./editors/AboutEditor";
 import SkillsEditor from "./editors/SkillsEditor";
@@ -18,6 +19,13 @@ interface EditorPanelProps {
 const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProps) => {
   const renderEditor = () => {
     switch (activeSection) {
+      case "profession":
+        return (
+          <ProfessionSelector
+            currentProfession={portfolioData.profession}
+            onChange={(profession) => onUpdate("profession", profession)}
+          />
+        );
       case "hero":
         return (
           <HeroEditor
@@ -64,6 +72,7 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
         return (
           <TemplatesPanel
             currentTemplate={portfolioData.template}
+            currentProfession={portfolioData.profession}
             onChange={(template) => onUpdate("template", template)}
           />
         );
@@ -82,7 +91,7 @@ const EditorPanel = ({ portfolioData, activeSection, onUpdate }: EditorPanelProp
   };
 
   return (
-    <div className="w-[400px] border-r border-border bg-card overflow-y-auto">
+    <div className="w-[420px] border-r border-border bg-card overflow-y-auto">
       <div className="p-6">{renderEditor()}</div>
     </div>
   );

@@ -11,7 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Inbox,
-  LayoutTemplate
+  LayoutTemplate,
+  UserCircle
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -23,6 +24,7 @@ interface DashboardSidebarProps {
 }
 
 const menuItems = [
+  { id: "profession", label: "Profession", icon: UserCircle },
   { id: "hero", label: "Hero Section", icon: User },
   { id: "about", label: "About Me", icon: FileText },
   { id: "skills", label: "Skills", icon: Code },
@@ -53,25 +55,25 @@ const DashboardSidebar = ({
       <div className="p-4 border-b border-border">
         <Link to="/" className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-5 h-5 text-primary-foreground" />
+            <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
-          {isOpen && <span className="text-xl font-bold">Foliofy</span>}
+          {isOpen && <span className="text-lg font-display font-bold">Foliofy</span>}
         </Link>
       </div>
 
       {/* Main Navigation */}
       <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
         <div className={`text-xs font-medium text-muted-foreground mb-2 ${isOpen ? "px-3" : "text-center"}`}>
-          {isOpen ? "SECTIONS" : "•"}
+          {isOpen ? "PORTFOLIO" : "•"}
         </div>
         {menuItems.map((item) => (
           <button
             key={item.id}
             onClick={() => onSectionChange(item.id)}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all ${
               activeSection === item.id
                 ? "bg-primary text-primary-foreground"
-                : "hover:bg-muted text-foreground"
+                : "hover:bg-secondary text-foreground"
             }`}
           >
             <item.icon className="w-5 h-5 flex-shrink-0" />
@@ -86,10 +88,10 @@ const DashboardSidebar = ({
           <button
             key={item.id}
             onClick={() => onSectionChange(item.id)}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all ${
               activeSection === item.id
                 ? "bg-primary text-primary-foreground"
-                : "hover:bg-muted text-foreground"
+                : "hover:bg-secondary text-foreground"
             }`}
           >
             <item.icon className="w-5 h-5 flex-shrink-0" />
@@ -101,7 +103,7 @@ const DashboardSidebar = ({
       {/* Toggle Button */}
       <button
         onClick={onToggle}
-        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-card border border-border shadow-sm flex items-center justify-center hover:bg-muted transition-colors"
+        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-card border border-border shadow-sm flex items-center justify-center hover:bg-secondary transition-colors"
         aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
       >
         {isOpen ? (

@@ -72,13 +72,14 @@ const initialPortfolioData: PortfolioData = {
     website: "",
   },
   template: "developer",
+  profession: "developer",
   published: false,
   subdomain: "johndeveloper",
 };
 
 const Dashboard = () => {
   const [portfolioData, setPortfolioData] = useState<PortfolioData>(initialPortfolioData);
-  const [activeSection, setActiveSection] = useState("hero");
+  const [activeSection, setActiveSection] = useState("profession");
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
