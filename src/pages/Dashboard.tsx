@@ -4,9 +4,17 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import EditorPanel from "@/components/dashboard/EditorPanel";
 import PreviewPanel from "@/components/dashboard/PreviewPanel";
 import { PortfolioData } from "@/types/portfolio";
-import { Menu } from "lucide-react";
+import { Menu, Share2, Copy, Check, ExternalLink } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { toast } from "sonner";
 
 const initialPortfolioData: PortfolioData = {
   hero: {
@@ -92,6 +100,12 @@ const Dashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileView, setMobileView] = useState<"editor" | "preview">("editor");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showShareDialog, setShowShareDialog] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  // Get dynamic URL from browser
+  const baseUrl = window.location.origin;
+  const portfolioUrl = `${baseUrl}/portfolio/${portfolioData.subdomain}`;
 
   const updatePortfolioData = (section: keyof PortfolioData, data: any) => {
     setPortfolioData((prev) => ({
@@ -103,6 +117,31 @@ const Dashboard = () => {
   const handleSectionChange = (section: string) => {
     setActiveSection(section);
     setMobileMenuOpen(false);
+  };
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolioUrl);
+      setCopied(true);
+      toast.success("Link copied to clipboard!");
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      toast.error("Failed to copy link");
+    }
+  };
+
+  const openInNewTab = () => {
+    window.open(portfolioUrl, "_blank");
+  };
+
+  const handlePublish = () => {
+    const wasPublished = portfolioData.published;
+    updatePortfolioData("published", !portfolioData.published);
+    
+    // Show share dialog when publishing (not unpublishing)
+    if (!wasPublished) {
+      setShowShareDialog(true);
+    }
   };
 
   return (
@@ -161,14 +200,75 @@ const Dashboard = () => {
           </button>
         </div>
 
-        <Button
-          variant={portfolioData.published ? "secondary" : "hero"}
-          size="sm"
-          onClick={() => updatePortfolioData("published", !portfolioData.published)}
-        >
-          {portfolioData.published ? "Unpublish" : "Publish"}
-        </Button>
+        <div className="flex items-center gap-2">
+          {portfolioData.published && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setShowShareDialog(true)}
+            >
+              <Share2 className="w-4 h-4" />
+            </Button>
+          )}
+          <Button
+            variant={portfolioData.published ? "secondary" : "hero"}
+            size="sm"
+            onClick={handlePublish}
+          >
+            {portfolioData.published ? "Unpublish" : "Publish"}
+          </Button>
+        </div>
       </div>
+
+      {/* Mobile Share Dialog */}
+      <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Share2 className="w-5 h-5 text-primary" />
+              Your portfolio is live!
+            </DialogTitle>
+            <DialogDescription>
+              Share your portfolio with the world. Anyone with this link can view it.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 pt-4">
+            <div className="flex items-center rounded-lg overflow-hidden border border-border">
+              <div className="flex-1 px-4 py-3 bg-muted text-muted-foreground text-sm truncate">
+                {portfolioUrl}
+              </div>
+            </div>
+            
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                className="flex-1"
+                onClick={openInNewTab}
+              >
+                <ExternalLink className="w-4 h-4 mr-2" />
+                Open Portfolio
+              </Button>
+              <Button
+                variant="hero"
+                className="flex-1"
+                onClick={copyToClipboard}
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-4 h-4 mr-2" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 mr-2" />
+                    Copy Link
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
