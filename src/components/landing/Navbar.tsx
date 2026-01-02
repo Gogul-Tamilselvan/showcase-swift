@@ -19,12 +19,6 @@ const Navbar = () => {
           <a href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             Features
           </a>
-          <a href="#templates" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-            Templates
-          </a>
-          <a href="#pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-            Pricing
-          </a>
         </div>
 
         {/* Desktop CTA */}
@@ -54,20 +48,6 @@ const Navbar = () => {
               onClick={() => setIsOpen(false)}
             >
               Features
-            </a>
-            <a
-              href="#templates"
-              className="text-muted-foreground hover:text-foreground transition-colors py-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Templates
-            </a>
-            <a
-              href="#pricing"
-              className="text-muted-foreground hover:text-foreground transition-colors py-2"
-              onClick={() => setIsOpen(false)}
-            >
-              Pricing
             </a>
             <div className="pt-4 border-t border-border">
               <Link to="/dashboard">
