@@ -28,6 +28,11 @@ const getFontClass = (fontStyle: string) => {
   return fonts[fontStyle] || fonts.modern;
 };
 
+const scrollToSection = (id: string) => {
+  const element = document.getElementById(id);
+  element?.scrollIntoView({ behavior: 'smooth' });
+};
+
 const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
   const { hero, about, skills, projects, experience, social, customize } = data;
   const accent = getAccentStyles(customize.accentColor);
@@ -38,18 +43,31 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
     : "";
 
   return (
-    <div className={`bg-background text-foreground ${fontClass}`}>
+    <div className={`bg-background text-foreground ${fontClass} scroll-smooth`}>
+      {/* Navigation */}
+      <nav className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-border px-4 sm:px-6 py-3">
+        <div className="flex items-center justify-between max-w-4xl mx-auto">
+          <span className={`${accent.text} font-mono text-sm`}>~/{hero.name.toLowerCase().replace(' ', '')}</span>
+          <div className="flex gap-4 text-sm">
+            <button onClick={() => scrollToSection('skills')} className="text-muted-foreground hover:text-foreground transition-colors">Skills</button>
+            <button onClick={() => scrollToSection('projects')} className="text-muted-foreground hover:text-foreground transition-colors">Projects</button>
+            <button onClick={() => scrollToSection('experience')} className="text-muted-foreground hover:text-foreground transition-colors">Experience</button>
+            <button onClick={() => scrollToSection('contact')} className={`${accent.text} hover:opacity-80 transition-opacity`}>Contact</button>
+          </div>
+        </div>
+      </nav>
+
       {/* Hero Section */}
-      <section className="p-6 sm:p-8 md:p-12 border-b border-border">
+      <section id="hero" className="p-6 sm:p-8 md:p-12 border-b border-border">
         <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
           {customize.profileImage ? (
             <img
               src={customize.profileImage}
               alt={hero.name}
-              className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border ${accent.border}`}
+              className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border ${accent.border} hover:scale-105 transition-transform duration-300`}
             />
           ) : (
-            <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br ${accent.gradient} border ${accent.border} flex items-center justify-center`}>
+            <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br ${accent.gradient} border ${accent.border} flex items-center justify-center hover:scale-105 transition-transform duration-300`}>
               <span className={`text-2xl sm:text-3xl font-display font-bold ${accent.text}`}>{hero.avatarInitials}</span>
             </div>
           )}
@@ -64,7 +82,7 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
 
             <div className="flex flex-wrap items-center gap-4 mt-4">
               {about.location && (
-                <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors">
                   <MapPin className="w-4 h-4" />
                   {about.location}
                 </span>
@@ -81,17 +99,17 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
           {/* Social Links */}
           <div className="flex gap-2">
             {social.github && (
-              <a href={social.github} className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 transition-colors">
+              <a href={social.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 hover:scale-110 transition-all duration-200">
                 <Github className="w-5 h-5" />
               </a>
             )}
             {social.linkedin && (
-              <a href={social.linkedin} className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 transition-colors">
+              <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 hover:scale-110 transition-all duration-200">
                 <Linkedin className="w-5 h-5" />
               </a>
             )}
             {social.twitter && (
-              <a href={social.twitter} className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 transition-colors">
+              <a href={social.twitter} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-secondary border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 hover:scale-110 transition-all duration-200">
                 <Twitter className="w-5 h-5" />
               </a>
             )}
@@ -100,11 +118,14 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
       </section>
 
       {/* Tech Stack */}
-      <section className="p-6 sm:p-8 md:p-12 border-b border-border">
+      <section id="skills" className="p-6 sm:p-8 md:p-12 border-b border-border">
         <h2 className={`text-sm ${accent.text} mb-4`}>// tech_stack</h2>
         <div className="flex flex-wrap gap-2 sm:gap-3">
           {skills.map((skill) => (
-            <div key={skill.name} className={`px-3 sm:px-4 py-2 bg-secondary/50 border border-border rounded-lg hover:${accent.border} transition-colors`}>
+            <div 
+              key={skill.name} 
+              className={`px-3 sm:px-4 py-2 bg-secondary/50 border border-border rounded-lg hover:border-primary/50 hover:bg-secondary hover:scale-105 transition-all duration-200 cursor-default`}
+            >
               <span className="text-xs sm:text-sm">{skill.name}</span>
             </div>
           ))}
@@ -112,23 +133,30 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
       </section>
 
       {/* Projects */}
-      <section className="p-6 sm:p-8 md:p-12 border-b border-border">
+      <section id="projects" className="p-6 sm:p-8 md:p-12 border-b border-border">
         <h2 className={`text-sm ${accent.text} mb-6`}>// projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {projects.map((project) => (
-            <div key={project.id} className="bg-secondary/30 border border-border rounded-xl overflow-hidden hover:border-primary/30 transition-colors group">
+            <div key={project.id} className="bg-secondary/30 border border-border rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
               {project.image && (
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-32 object-cover"
-                />
+                <div className="overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
               )}
               <div className="p-4 sm:p-5">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className={`font-semibold text-sm sm:text-base group-hover:${accent.text} transition-colors`}>{project.title}</h3>
                   {project.link && (
-                    <a href={project.link} className={`text-muted-foreground hover:${accent.text} transition-colors`}>
+                    <a 
+                      href={project.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className={`text-muted-foreground hover:${accent.text} hover:scale-110 transition-all duration-200`}
+                    >
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   )}
@@ -136,7 +164,7 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
                 <p className="text-xs sm:text-sm text-muted-foreground mb-4">{project.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span key={tag} className={`px-2 py-1 ${accent.bg} ${accent.text} text-xs rounded`}>{tag}</span>
+                    <span key={tag} className={`px-2 py-1 ${accent.bg} ${accent.text} text-xs rounded hover:opacity-80 transition-opacity`}>{tag}</span>
                   ))}
                 </div>
               </div>
@@ -146,12 +174,12 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
       </section>
 
       {/* Experience */}
-      <section className="p-6 sm:p-8 md:p-12 border-b border-border">
+      <section id="experience" className="p-6 sm:p-8 md:p-12 border-b border-border">
         <h2 className={`text-sm ${accent.text} mb-6`}>// experience</h2>
         <div className="space-y-6">
           {experience.map((exp) => (
-            <div key={exp.id} className="flex gap-4">
-              <div className={`w-2 h-2 mt-2 rounded-full ${accent.text} bg-current flex-shrink-0`} />
+            <div key={exp.id} className="flex gap-4 group hover:bg-secondary/30 p-4 -m-4 rounded-xl transition-colors duration-200">
+              <div className={`w-2 h-2 mt-2 rounded-full ${accent.text} bg-current flex-shrink-0 group-hover:scale-150 transition-transform duration-200`} />
               <div>
                 <h3 className="font-semibold text-sm sm:text-base">{exp.role}</h3>
                 <p className={`${accent.text} text-sm mb-1`}>{exp.company}</p>
@@ -164,18 +192,26 @@ const DeveloperPreview = ({ data }: DeveloperPreviewProps) => {
       </section>
 
       {/* Contact */}
-      <section className="p-6 sm:p-8 md:p-12">
+      <section id="contact" className="p-6 sm:p-8 md:p-12">
         <h2 className={`text-sm ${accent.text} mb-4`}>// contact</h2>
         <div className="flex flex-wrap gap-3">
           {about.email && (
-            <a href={`mailto:${about.email}`} className={`inline-flex items-center gap-2 px-4 sm:px-6 py-3 ${accent.bg} border ${accent.border} ${accent.text} rounded-xl hover:opacity-80 transition-opacity text-sm`}>
+            <a 
+              href={`mailto:${about.email}`} 
+              className={`inline-flex items-center gap-2 px-4 sm:px-6 py-3 ${accent.bg} border ${accent.border} ${accent.text} rounded-xl hover:opacity-80 hover:scale-105 active:scale-95 transition-all duration-200 text-sm`}
+            >
               <Mail className="w-5 h-5" />
               <span className="hidden sm:inline">{about.email}</span>
               <span className="sm:hidden">Email</span>
             </a>
           )}
           {about.whatsapp && (
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 bg-green-500/10 border border-green-500/30 text-green-400 rounded-xl hover:opacity-80 transition-opacity text-sm">
+            <a 
+              href={whatsappLink} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 bg-green-500/10 border border-green-500/30 text-green-400 rounded-xl hover:opacity-80 hover:scale-105 active:scale-95 transition-all duration-200 text-sm"
+            >
               <MessageCircle className="w-5 h-5" />
               <span className="hidden sm:inline">WhatsApp</span>
               <span className="sm:hidden">Chat</span>
