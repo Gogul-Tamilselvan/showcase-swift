@@ -9,6 +9,7 @@ import MarketerPreview from "@/components/dashboard/previews/MarketerPreview";
 import ArtistPreview from "@/components/dashboard/previews/ArtistPreview";
 import FreelancerPreview from "@/components/dashboard/previews/FreelancerPreview";
 import StudentPreview from "@/components/dashboard/previews/StudentPreview";
+import UIUXDesignerPreview from "@/components/dashboard/previews/UIUXDesignerPreview";
 import { Loader2 } from "lucide-react";
 import { getPortfolioBySubdomain } from "@/lib/portfolioService";
 
@@ -52,6 +53,8 @@ const Portfolio = () => {
     if (!portfolioData) return null;
 
     switch (portfolioData.template) {
+      case "uiuxdesigner":
+        return <UIUXDesignerPreview data={portfolioData} />;
       case "developer":
         return <DeveloperPreview data={portfolioData} />;
       case "designer":
