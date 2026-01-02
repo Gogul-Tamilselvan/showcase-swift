@@ -56,7 +56,8 @@ export type TemplateType =
   | "marketer" 
   | "artist" 
   | "freelancer" 
-  | "student";
+  | "student"
+  | "uiuxdesigner";
 
 export interface PortfolioData {
   hero: HeroData;
