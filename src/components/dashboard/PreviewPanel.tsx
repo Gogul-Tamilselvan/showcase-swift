@@ -7,6 +7,7 @@ import MarketerPreview from "./previews/MarketerPreview";
 import ArtistPreview from "./previews/ArtistPreview";
 import FreelancerPreview from "./previews/FreelancerPreview";
 import StudentPreview from "./previews/StudentPreview";
+import UIUXDesignerPreview from "./previews/UIUXDesignerPreview";
 
 interface PreviewPanelProps {
   portfolioData: PortfolioData;
@@ -21,6 +22,8 @@ const PreviewPanel = ({ portfolioData, previewMode }: PreviewPanelProps) => {
   const renderPreview = () => {
     // Render based on template instead of profession
     switch (portfolioData.template) {
+      case "uiuxdesigner":
+        return <UIUXDesignerPreview data={portfolioData} />;
       case "developer":
         return <DeveloperPreview data={portfolioData} />;
       case "designer":

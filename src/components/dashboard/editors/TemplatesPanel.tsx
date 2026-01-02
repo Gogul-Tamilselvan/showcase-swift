@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Code, Palette, Camera, PenTool, TrendingUp, Brush, Briefcase, GraduationCap, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, Code, Palette, Camera, PenTool, TrendingUp, Brush, Briefcase, GraduationCap, ChevronDown, ChevronUp, Layers } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 interface Template {
@@ -13,6 +13,15 @@ interface Template {
 }
 
 const templates: Template[] = [
+  {
+    id: "uiuxdesigner",
+    name: "UI/UX Designer",
+    description: "Purple-themed design for UI/UX professionals",
+    category: "UI/UX Designer",
+    gradient: "from-purple-500/30 to-pink-500/10",
+    icon: Layers,
+    features: ["Services showcase", "Testimonials", "Contact form"],
+  },
   {
     id: "developer",
     name: "Developer Pro",

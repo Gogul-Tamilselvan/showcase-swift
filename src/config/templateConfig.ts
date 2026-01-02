@@ -147,6 +147,21 @@ export const templateConfigs: Record<string, TemplateConfig> = {
       label: "Projects",
     },
   },
+  uiuxdesigner: {
+    id: "uiuxdesigner",
+    sections: ["templates", "customize", "hero", "about", "skills", "projects", "social", "contact", "settings"],
+    heroFields: { name: true, initials: true, title: true, subtitle: true },
+    aboutFields: { description: true, location: true, email: true, available: true },
+    showSkills: true,
+    showExperience: false,
+    projectsConfig: {
+      showImages: true,
+      showTags: true,
+      showLink: true,
+      showDescription: true,
+      label: "Projects",
+    },
+  },
 };
 
 export const getTemplateConfig = (templateId: string): TemplateConfig => {
